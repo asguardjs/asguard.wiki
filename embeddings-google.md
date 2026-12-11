@@ -21,8 +21,10 @@ Version: 0.1.20.
 **`modelVersion` is the encoder's identity** — `` `${model}@${dims}/${taskType}` `` from the
 *resolved* options, so the default reads `gemini-embedding-001@768/CLASSIFICATION`. Anchor
 rows record it. Nothing downstream enforces it: the verdict cache keys on content hash
-alone, anchor loads filter by modality only, and mismatched dimensions compare silently —
-so mixing configurations does not fail, it mis-scores. Pin one configuration per corpus;
+alone, anchor loads filter by modality only, and the in-memory stores compare mismatched
+dimensions silently — mixing configurations does not fail, it mis-scores. (The pg store is
+the exception: it pins 768 dims and fails loud with `DIMENSION_MISMATCH` instead.) Pin one
+configuration per corpus;
 when it must change, re-embed the corpus under the new identity.
 
 Missing credentials throw `MISSING_CREDENTIALS` at construction — a missing key is a

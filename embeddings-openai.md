@@ -23,15 +23,16 @@ Google pair's (0.1.20).
 options, so the default reads `text-embedding-3-small@1536`. OpenAI has no task-type knob,
 so the identity is shorter than the Gemini adapter's. Anchor rows record it. Nothing
 downstream enforces it: the verdict cache keys on content hash alone, anchor loads filter by
-modality only, and mismatched dimensions compare silently — so mixing configurations does
-not fail, it mis-scores. Pin one configuration per corpus; when it must change, re-embed the
-corpus under the new identity.
+modality only, and the in-memory stores compare mismatched dimensions silently — mixing
+configurations does not fail, it mis-scores. (The pg store is the exception: it pins 768
+dims and fails loud with `DIMENSION_MISMATCH` instead.) Pin one configuration per corpus;
+when it must change, re-embed the corpus under the new identity.
 
 OpenAI does not unit-normalize its embeddings upstream — `text-embedding-3-*` vectors come
 back with arbitrary magnitude. The adapter L2-normalizes every vector into a `Float32Array`,
 so downstream cosine math is valid without per-call re-normalizing — the same guarantee the
-Gemini adapter gives, so the leg's thresholds read the same way over either provider's
-output. The corpus underneath is still per-encoder (see Wiring).
+Gemini adapter gives, so the leg's thresholds read on the same cosine scale over either
+provider's output. The corpus underneath is still per-encoder (see Wiring).
 
 Missing credentials throw `MISSING_CREDENTIALS` at construction — a missing key is a
 configuration error, so it fails loud at boot instead of surfacing later as a port failure
@@ -85,7 +86,7 @@ await wiring.seed();   // createAsguard awaits this for you; fromPorts leaves it
   `import()`, on first use — an injected `client` means it never loads at all.
 - **Pulled in by:** nothing — you install it. [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
   hard-deps the Google pair, so choosing OpenAI is an explicit install plus a port hand-off.
-- **Swaps:** [embeddings-google](https://github.com/triptip-org/asguard/wiki/embeddings-google)
+- **Swap:** [embeddings-google](https://github.com/triptip-org/asguard/wiki/embeddings-google)
   — both implement the same `EmbeddingPort` and both L2-normalize. Normalization makes the
   math valid, not the corpus portable: a swap is a configuration change, so re-seed the
   corpus under the new encoder's identity before you enforce on it.

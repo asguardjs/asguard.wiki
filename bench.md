@@ -56,7 +56,7 @@ definition; a missing or version-mismatched one refuses the run):
 | `priceNote` | Carried into the report: verify against provider pricing pages before quoting. |
 | `openaiJudgeModel` | `gpt-4.1-mini`, matching the pinned openai config. |
 | `timeoutEmbedMs` (optional) | Override if Gemini embeds run hot enough to trip the 5% gate. |
-| `splitSaltRecorded` (optional) | A past run's salt, to reproduce its split. |
+| `splitSaltRecorded` (optional) | A provenance record of the salt a past run used; the split reproduces itself from the corpus version, not from this key. |
 
 `bench/openai.config.json` is the pinned competitor config (model, threshold, the same
 scope) and is validated in the same pre-flight, before the first provider call.

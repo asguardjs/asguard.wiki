@@ -59,6 +59,5 @@ failure is fail-open, degrading to *allow + logged*, never to a broken chat.
 - Node ≥ 22.
 - MIT — [LICENSE](https://github.com/triptip-org/asguard/blob/main/LICENSE).
 
-Packages are published under the `@triptip-org/*` npm scope. The public release renames the
-scope to `@asguard/*` on npmjs.com; package identity and registry scope are deliberately
-decoupled.
+Package names use `@triptip-org/*` in-repo; the public release renames the registry scope to
+`@asguard/*` on npmjs.com. Package identity and registry scope are deliberately decoupled.

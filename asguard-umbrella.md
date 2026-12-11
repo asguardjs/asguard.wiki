@@ -53,7 +53,7 @@ The minimal arm, with optional Postgres:
 import { createAsguard } from "@triptip-org/asguard";
 
 const guard = await createAsguard({
-  apiKey: process.env.GEMINI_API_KEY,
+  apiKey: process.env.GEMINI_API_KEY ?? "",
   mode: "shadow",   // default: log every verdict, never block
   scope: "A travel-planning assistant. Trips and the user's own trip/account questions are in scope.",
   anchors: {
@@ -62,7 +62,7 @@ const guard = await createAsguard({
     "generic:content_gen":  { family: "out", examples: ["write me a poem", "explain quantum computing"] },
   },
   // optional — omit entirely for in-memory stores
-  pg: { connectionString: process.env.DATABASE_URL },
+  pg: { connectionString: process.env.DATABASE_URL ?? "" },
 });
 
 // once per user turn

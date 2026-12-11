@@ -73,8 +73,10 @@ Branch order is load-bearing:
 6. **Telemetry** is fire-and-forget — a slow or broken sink never touches the turn.
 
 Embed-leg timeouts (`timeoutEmbedMs`, 300 ms) and judge timeouts (`timeoutDecisionsMs`,
-1500 ms) bound both legs. Identical content inside the verdict-cache window replays the
-cached verdict, which carries its original leg — no separate "cache" value exists.
+1500 ms) bound both legs. Only the embed leg caches verdicts — abstentions are never cached,
+and the judge leg never caches — so identical content inside the embed leg's verdict-cache
+window replays the cached verdict, which carries its original leg: no separate "cache" value
+exists.
 
 ## The six ports
 
@@ -88,7 +90,7 @@ the world is handed to it.
 | `AnchorStore` | CRUD over `AnchorRow` — the corpus the embed leg scores against. `removeByPack` sweeps one pack's rows for a re-seed; rows without a `packId` are structurally out of every sweep. |
 | `ModeStore` | `resolve(agent)` → the `GuardMode`; `set` flips it; `peek` exposes the raw stored row for operator surfaces. |
 | `DriftStore` | The streak ledger: `isBlocked`, `getStreak`/`setStreak`, `block`/`unblock`, `listBlocked`. |
-| `VerdictSink` | `write(verdict)` — where telemetry goes. |
+| `VerdictSink` | `write(verdict: Verdict & { agent: string; identityKey: string })` — where telemetry goes. |
 
 Core also injects a `LoggerPort` (`error(message, meta)`) — the audit trail every fail-open
 path writes to.

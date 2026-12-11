@@ -31,7 +31,7 @@ One export — the pack is data, not code:
 | `medical_legal_financial_advice` | out | 12 |
 | `other_products_services` | out | 12 |
 
-What composing it does (core's `composeAnchors`, also re-exported from
+Composing it (core's `composeAnchors`, also re-exported from
 [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)):
 
 - Namespaces every cluster under the pack id — `greetings` lands as `generic:greetings`,

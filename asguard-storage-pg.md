@@ -17,7 +17,7 @@ One factory, four ports, four tables — `createPgStores(deps, opts?)` → `Prom
 
 | Shape | Behavior |
 |---|---|
-| `{ connectionString }` | The factory builds the `Pool` and owns it — `statement_timeout: 5000`, ended by `close()`. Absent, non-string, or blank throws `MISSING_CREDENTIALS` at construction: the one throw the factory performs. |
+| `{ connectionString }` | The factory builds the `Pool` and owns it — `statement_timeout: 5000`, ended by `close()`. Absent, non-string, or blank throws `MISSING_CREDENTIALS` at construction: the one throw the factory performs for credentials. |
 | `{ pool }` | Your `Pool`, used exactly as given — never configured, never ended; `close()` resolves and leaves it open, because you may share it with other code. |
 
 **`opts`** — every field optional:
@@ -44,7 +44,9 @@ or missing pgvector yields a working bundle that logs the failure and reports it
 `provision()` — the stores surface the real problem per operation, which is the moment an
 operator is looking at the right thing. Errors are `AsguardPgError` with five codes, and only
 these: `MISSING_CREDENTIALS`, `DIMENSION_MISMATCH`, `NON_UNIT_VECTOR`, `PG_UNREACHABLE`,
-`PGVECTOR_MISSING`. Stores never swallow and never retry.
+`PGVECTOR_MISSING` — that last one reserved, never thrown in `src`: a missing pgvector
+extension surfaces as the provisioning attempt's raw pg error, not this code. Stores never
+swallow and never retry.
 
 The DDL is exported (`ANCHORS_DDL`, `VERDICTS_DDL`, …, plus per-schema builders like
 `anchorsDdl(schema)`) so a consumer's migration system runs the exact statements instead of

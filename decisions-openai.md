@@ -30,9 +30,10 @@ should.
 
 The system message carries the classifier instructions; the user message carries the per
 `ask` body — context turns oldest-first (or `(none)`), the current message last, and the
-questions numbered and verbatim. The adapter never rewords a question, since the thresholds
-are calibrated against these exact strings. Strictness is the load-bearing property of the
-schema: the shape never has to be parsed out of prose, so one validation ladder suffices.
+questions numbered and verbatim — the adapter never rewords one: these are the strings the
+current defaults were written against, and those defaults stay calibration-pending (a
+starting point to re-derive from real traffic). Strictness is the load-bearing property of
+the schema: the shape never has to be parsed out of prose, so one validation ladder suffices.
 
 The error ladder: reply content absent or `null` (a refusal or content-filter arrives as
 `null`), unparseable JSON, or an answer without a numeric `confidence` is
@@ -95,7 +96,7 @@ await wiring.seed();   // createAsguard awaits this for you; fromPorts leaves it
   `import()`, on first use — an injected `client` means it never loads at all.
 - **Pulled in by:** nothing — you install it. [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
   hard-deps the Google pair, so choosing OpenAI is an explicit install plus a port hand-off.
-- **Swaps:** [decisions-google](https://github.com/triptip-org/asguard/wiki/decisions-google)
+- **Swap:** [decisions-google](https://github.com/triptip-org/asguard/wiki/decisions-google)
   — both implement the same `DecisionPort`, so the leg, the bands, and the fail-open
   semantics are unchanged by the swap.
 - **Encoder leg pairing:** [embeddings-openai](https://github.com/triptip-org/asguard/wiki/embeddings-openai).
