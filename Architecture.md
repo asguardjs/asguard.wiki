@@ -132,7 +132,7 @@ Mode is per agent, stored in your `ModeStore`:
 
 | Mode | Behavior |
 |---|---|
-| `shadow` *(default)* | Full evaluation; every verdict logged. Redirects and blocks are converted to allow + `flagged`, with `signals.originalAction` preserving what enforcement would have done. Nothing blocks — an active block window is lifted by the same conversion. |
+| `shadow` *(default)* | Full evaluation; every verdict logged. Redirects and blocks are converted to allow + `flagged`, with `signals.originalAction` preserving what enforcement would have done. Nothing blocks — the conversion overrides the verdict, not the stored window (which still expires on its own clock; flipping back to `enforce` before expiry blocks the identity again immediately). |
 | `enforce` | Redirects and blocks execute. Each redirect feeds the identity's streak; `driftStreakThreshold` (3) consecutive redirects block for `driftBlockHours` (24 h). |
 | `disabled` | Gate off — no legs, no drift. The verdict is still logged. |
 
