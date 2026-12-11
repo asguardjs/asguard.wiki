@@ -20,10 +20,10 @@ Version: 0.1.20.
 
 **`modelVersion` is the encoder's identity** — `` `${model}@${dims}/${taskType}` `` from the
 *resolved* options, so the default reads `gemini-embedding-001@768/CLASSIFICATION`. Anchor
-rows and cached verdicts record it, which is why an option change is deliberate: vectors
-embedded under one configuration cannot be compared against a corpus embedded under another,
-so a different `outputDimensionality` or `taskType` must come with a re-embed. Pin one
-configuration per corpus and keep it.
+rows record it. Nothing downstream enforces it: the verdict cache keys on content hash
+alone, anchor loads filter by modality only, and mismatched dimensions compare silently —
+so mixing configurations does not fail, it mis-scores. Pin one configuration per corpus;
+when it must change, re-embed the corpus under the new identity.
 
 Missing credentials throw `MISSING_CREDENTIALS` at construction — a missing key is a
 configuration error, so it fails loud at boot instead of surfacing later as a port failure
@@ -79,7 +79,8 @@ await wiring.seed();   // createAsguard awaits this for you; fromPorts leaves it
 - **Pulled in by:** [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella),
   which constructs it from `AsguardOptions.apiKey`.
 - **Swap:** [embeddings-openai](https://github.com/triptip-org/asguard/wiki/embeddings-openai)
-  implements the same `EmbeddingPort` and normalizes its vectors the same way, so the two are
-  interchangeable behind the port.
+  implements the same `EmbeddingPort` and normalizes its vectors the same way. Same port is
+  not the same encoder: a swap is a configuration change, so re-seed the corpus under the new
+  encoder's identity before you enforce on it.
 - **Judge leg pairing:** [decisions-google](https://github.com/triptip-org/asguard/wiki/decisions-google)
   — the umbrella's default pair.
