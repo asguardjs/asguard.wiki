@@ -48,6 +48,10 @@ const guard = await createAsguard({
   apiKey: process.env.GEMINI_API_KEY,
   scope: "An HR assistant. Employee questions about time off, benefits, and pay are in scope.",
   packs: [generic, hr],
+  anchors: {   // required, packs or not — your own clusters alongside the packs'
+    hr_edge:    { family: "in",  examples: ["is my relocation bonus taxed differently"] },
+    it_support: { family: "out", examples: ["my laptop won't connect to the printer"] },
+  },
 });
 ```
 

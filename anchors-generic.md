@@ -43,8 +43,8 @@ What composing it does (core's `composeAnchors`, also re-exported from
   never half-composes.
 - Alone, it is a working guard: social passes, universal off-topic blocks, and anything
   domain-specific escalates to the judge. Because it knows everyone's small talk and
-  nobody's product, the umbrella logs a warning at seed time until a domain pack or local
-  anchors join it.
+  nobody's product, the umbrella logs a warning at seed time while every installed pack is
+  `generic` — local anchors do not lift it, only a domain pack does.
 
 ## Example
 
@@ -55,7 +55,7 @@ import { anchorPack } from "@triptip-org/asguard-anchors-generic";
 const guard = await createAsguard({
   apiKey: process.env.GEMINI_API_KEY,
   scope: "A travel-planning assistant. Trips and the user's own trip questions are in scope.",
-  packs: [anchorPack],
+  packs: [anchorPack],   // generic-only: expect the umbrella's pack warning at seed
   anchors: {   // your own scope — the generic pack has no domain in-scope of its own
     trip_planning: { family: "in", examples: ["plan a trip to Rome", "best time to visit Greece"] },
   },

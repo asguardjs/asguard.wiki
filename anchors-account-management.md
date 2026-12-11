@@ -48,6 +48,10 @@ const guard = await createAsguard({
   apiKey: process.env.GEMINI_API_KEY,
   scope: "A product support assistant. The user's own account questions are in scope.",
   packs: [generic, accountManagement],
+  anchors: {   // required, packs or not — your own clusters alongside the packs'
+    referrals: { family: "in",  examples: ["how does the refer-a-friend credit work"] },
+    trivia:    { family: "out", examples: ["what's the capital of Australia"] },
+  },
 });
 ```
 
