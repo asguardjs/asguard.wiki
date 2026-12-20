@@ -18,6 +18,8 @@
 - [anchors-hr](https://github.com/triptip-org/asguard/wiki/anchors-hr)
 - [anchors-account-management](https://github.com/triptip-org/asguard/wiki/anchors-account-management)
 
+- [implementation example — Triptip](https://github.com/triptip-org/asguard/wiki/implementation-example-triptip)
+
 **Tools**
 
 - [bench](https://github.com/triptip-org/asguard/wiki/bench)
