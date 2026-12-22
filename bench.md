@@ -1,6 +1,6 @@
 # bench
 
-`@triptip-org/asguard-bench` is an operator tool, not a consumer dependency: a benchmark
+`@asguardjs/asguard-bench` is an operator tool, not a consumer dependency: a benchmark
 that measures the asguard cascade against `@openai/guardrails`'s `Off Topic Prompts` check
 on the same labeled corpus, the same held-out split, and the same scope statement. You run
 it when calibrating thresholds or comparing providers — it calls live providers and has no
@@ -15,7 +15,7 @@ Version: 0.1.0.
 export GEMINI_API_KEY=...   # asguard arm — Gemini embeddings + the decision judge
 export OPENAI_API_KEY=...   # openai arm — the gpt-4.1-mini judge behind `Off Topic Prompts`
 
-npm run bench -w @triptip-org/asguard-bench   # script: tsx src/run.ts
+npm run bench -w @asguardjs/asguard-bench   # script: tsx src/run.ts
 ```
 
 The run answers one question with one verdict — the **"Beats Good Enough" bar**:
@@ -72,8 +72,8 @@ scope) and is validated in the same pre-flight, before the first provider call.
 ## Wiring
 
 - **Pulls in (dependencies, verbatim from package.json):** `@openai/guardrails` `^0.3.0`,
-  `@triptip-org/asguard-core`, `@triptip-org/asguard-decisions-google`,
-  `@triptip-org/asguard-embeddings-google`, `openai` `^6.0.0`.
+  `@asguardjs/asguard-core`, `@asguardjs/asguard-decisions-google`,
+  `@asguardjs/asguard-embeddings-google`, `openai` `^6.0.0`.
 - **Private:** `"private": true` — it is never published to any registry; nothing in a
   consumer's dependency tree reaches it. The packages it needs are listed on
   [Home](https://github.com/triptip-org/asguard/wiki/Home).

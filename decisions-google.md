@@ -1,6 +1,6 @@
 # decisions-google
 
-`@triptip-org/asguard-decisions-google` maps `@google/genai` onto core's `DecisionPort`:
+`@asguardjs/asguard-decisions-google` maps `@google/genai` onto core's `DecisionPort`:
 the native `gemini-decision-1` judge, one `decisions.create` call per `ask`. It answers the
 three calibrated yes/no questions over the ambiguous slice of turns — the band the embed
 fast path could not decide. It is the umbrella's default judge. The decision leg and the
@@ -51,7 +51,7 @@ export GEMINI_API_KEY=…
 ## Example
 
 ```typescript
-import { createGeminiDecisions } from "@triptip-org/asguard-decisions-google";
+import { createGeminiDecisions } from "@asguardjs/asguard-decisions-google";
 
 const decisions = createGeminiDecisions({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -71,9 +71,9 @@ On the umbrella path you never construct it: `createAsguard` builds
 `model`, or a `client` in tests — through the ports-level factory:
 
 ```typescript
-import { createAsguardFromPorts } from "@triptip-org/asguard";
-import { createGeminiEmbedding } from "@triptip-org/asguard-embeddings-google";
-import { createGeminiDecisions } from "@triptip-org/asguard-decisions-google";
+import { createAsguardFromPorts } from "@asguardjs/asguard";
+import { createGeminiEmbedding } from "@asguardjs/asguard-embeddings-google";
+import { createGeminiDecisions } from "@asguardjs/asguard-decisions-google";
 
 const wiring = createAsguardFromPorts({
   embedding: createGeminiEmbedding({ apiKey: process.env.GEMINI_API_KEY }),
@@ -94,7 +94,7 @@ await wiring.seed();   // createAsguard awaits this for you; fromPorts leaves it
 - **Pulls in (hard dependencies):** [asguard-core](https://github.com/triptip-org/asguard/wiki/asguard-core)
   (the `DecisionPort` it implements) and `@google/genai`. The SDK is loaded lazily, via
   dynamic `import()`, on first use — an injected `client` means it never loads at all.
-- **Pulled in by:** [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella),
+- **Pulled in by:** [@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella),
   which constructs it from `AsguardOptions.apiKey`.
 - **Swap:** [decisions-openai](https://github.com/triptip-org/asguard/wiki/decisions-openai)
   implements the same `DecisionPort` — the structured-output judge for keys without

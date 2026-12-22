@@ -1,6 +1,6 @@
 # anchors-account-management
 
-`@triptip-org/asguard-anchors-account-management` is a small account-management pack: 4
+`@asguardjs/asguard-anchors-account-management` is a small account-management pack: 4
 in-scope clusters, 28 utterances — login and passwords, profile and settings, subscription
 billing, data and privacy. Its job is to prove the pack format on a second domain, not to
 be a deep corpus: a domain pack is a directory, a quality number, and a family split,
@@ -40,9 +40,9 @@ Two naming facts worth copying into your own pack:
 ## Example
 
 ```typescript
-import { createAsguard } from "@triptip-org/asguard";
-import { anchorPack as generic } from "@triptip-org/asguard-anchors-generic";
-import { anchorPack as accountManagement } from "@triptip-org/asguard-anchors-account-management";
+import { createAsguard } from "@asguardjs/asguard";
+import { anchorPack as generic } from "@asguardjs/asguard-anchors-generic";
+import { anchorPack as accountManagement } from "@asguardjs/asguard-anchors-account-management";
 
 const guard = await createAsguard({
   apiKey: process.env.GEMINI_API_KEY,
@@ -62,7 +62,7 @@ const guard = await createAsguard({
   pure data. Node ≥ 22.
 - **Consumed by:** the umbrella's `packs` option, or `composeAnchors` on the core path. A
   separate install — installing
-  [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
+  [@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
   pulls no packs.
 - **Version bumps:** seeding is incremental per pack — an unchanged boot embeds nothing; a
   bump re-embeds only its diff and sweeps that pack's retired rows.

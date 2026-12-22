@@ -1,6 +1,6 @@
 # asguard-core
 
-`@triptip-org/asguard-core` is the engine every other package builds on. It implements the
+`@asguardjs/asguard-core` is the engine every other package builds on. It implements the
 tiered cascade end to end — the embed fast path, the decision-judge leg, the drift tracker,
 the verdict types — and exposes one assembly call, `createTopicGuard`. It has zero runtime
 dependencies: every capability it needs from the world arrives as an injected port, so it
@@ -61,7 +61,7 @@ import {
   createMemoryStores, createTopicGuard, DEFAULT_CONFIG,
   DecisionsLeg, DriftTracker, EmbedTextLeg,
   type AnchorFamily, type DecisionPort, type EmbeddingPort, type LoggerPort,
-} from "@triptip-org/asguard-core";
+} from "@asguardjs/asguard-core";
 
 // Two of the six ports, hand-rolled. A stub here; in production wrap a real encoder
 // and judge — see the embeddings-* and decisions-* pages.
@@ -127,7 +127,7 @@ override fields on the copy, never on the object itself (every consumer in the p
 shares it). Verdict field meanings, mode semantics, and fail-open behavior are on
 [Architecture](https://github.com/triptip-org/asguard/wiki/Architecture).
 
-If this is more wiring than you want, [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
+If this is more wiring than you want, [@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
 is the same cascade with the ports and stores decided for you.
 
 ## Wiring
@@ -140,7 +140,7 @@ is the same cascade with the ports and stores decided for you.
   [decisions-openai](https://github.com/triptip-org/asguard/wiki/decisions-openai)),
   [asguard-storage-pg](https://github.com/triptip-org/asguard/wiki/asguard-storage-pg)
   implements its four store ports, and
-  [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
+  [@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
   composes it — which is also what
   [asguard-nestjs](https://github.com/triptip-org/asguard/wiki/asguard-nestjs) sits on.
 - The starter corpora

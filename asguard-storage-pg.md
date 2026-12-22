@@ -1,6 +1,6 @@
 # asguard-storage-pg
 
-`@triptip-org/asguard-storage-pg` implements core's four storage ports on Postgres + pgvector:
+`@asguardjs/asguard-storage-pg` implements core's four storage ports on Postgres + pgvector:
 the anchor corpus, per-agent modes, drift windows, and the verdicts ledger, on four tables
 under a dedicated schema. It is persistence beyond process memory — anchors and drift windows
 that survive a restart. It is opt-in: the umbrella defaults to core's in-memory reference
@@ -63,7 +63,7 @@ The ledger's read side lives here too, for operator surfaces that need it withou
 Stand-alone, against a local pgvector instance:
 
 ```typescript
-import { createPgStores } from "@triptip-org/asguard-storage-pg";
+import { createPgStores } from "@asguardjs/asguard-storage-pg";
 
 const stores = await createPgStores(
   { connectionString: process.env.DATABASE_URL },  // postgres://user:pass@localhost:5432/mydb
@@ -81,7 +81,7 @@ await stores.close();                             // ends the pool it built
 The umbrella passes pg options straight through, and this is the shape most deployments use:
 
 ```typescript
-import { createAsguard } from "@triptip-org/asguard";
+import { createAsguard } from "@asguardjs/asguard";
 
 const guard = await createAsguard({
   apiKey: process.env.GEMINI_API_KEY,
@@ -102,7 +102,7 @@ was built from.
 
 ## Wiring
 
-- **Pulls in:** `pg` (^8.16) and `@triptip-org/asguard-core`. Hard dependency of
+- **Pulls in:** `pg` (^8.16) and `@asguardjs/asguard-core`. Hard dependency of
   [asguard-umbrella](https://github.com/triptip-org/asguard/wiki/asguard-umbrella) — installed
   transitively by it — but *used* only when `pg` is set, and loaded lazily: a deployment that
   never passes `pg` never loads the pg stack.

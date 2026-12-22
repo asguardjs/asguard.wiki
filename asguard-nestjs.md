@@ -1,6 +1,6 @@
 # asguard-nestjs
 
-`@triptip-org/asguard-nestjs` is the cascade as a NestJS dependency. `AsguardModule.forRoot()`
+`@asguardjs/asguard-nestjs` is the cascade as a NestJS dependency. `AsguardModule.forRoot()`
 arms it at module init, `TopicGuardService` is the injectable one-call-per-turn surface, and
 the operator routes are an opt-in controller bundle — four controllers and an OpenAPI document
 — that the module itself never registers. The wiring it arms is the umbrella's:
@@ -71,7 +71,7 @@ drift, and the modes routes run on any boot.
 
 ```typescript
 import { Module } from "@nestjs/common";
-import { AsguardModule, GUARD_ADMIN_CONTROLLERS } from "@triptip-org/asguard-nestjs";
+import { AsguardModule, GUARD_ADMIN_CONTROLLERS } from "@asguardjs/asguard-nestjs";
 
 @Module({
   imports: [
@@ -116,13 +116,13 @@ in a module body.
 
 ## Wiring
 
-- **Pulls in:** `@triptip-org/asguard` — the one runtime dependency. The module wraps
+- **Pulls in:** `@asguardjs/asguard` — the one runtime dependency. The module wraps
   `createAsguardWiring` rather than re-wiring the cascade in DI form, so every umbrella
   behavior (pack composition, incremental seed, fail-open provisioning) applies unchanged.
 - **Peers, verbatim from package.json:** `@nestjs/common ^11`, `reflect-metadata >=0.2`,
   `@nestjs/swagger ^11`, `class-validator ^0.14`, `class-transformer ^0.5` — the admin DTOs'
   validation and the OpenAPI document read the last three — and
-  `@triptip-org/asguard-storage-pg *` (npm 7+ auto-installs it; a memory-only boot skips
+  `@asguardjs/asguard-storage-pg *` (npm 7+ auto-installs it; a memory-only boot skips
   *using* pg, not loading it).
 - **Storage:** the same three inlets as the umbrella — nothing (in-memory reference stores),
   `stores:` (a bundle you built, e.g. `createPgStores(...)`), or `pg:` (the umbrella builds,

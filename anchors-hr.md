@@ -1,6 +1,6 @@
 # anchors-hr
 
-`@triptip-org/asguard-anchors-hr` is a small HR-domain pack: 4 in-scope clusters, 28
+`@asguardjs/asguard-anchors-hr` is a small HR-domain pack: 4 in-scope clusters, 28
 utterances — time off, benefits, payroll, onboarding paperwork. Its job is to prove the
 pack format on a second domain, not to be a deep corpus: a domain pack is a directory, a
 quality number, and a family split, nothing more. Composing it is how you confirm the pack
@@ -28,7 +28,7 @@ One export — the pack is data, not code:
 | `onboarding_paperwork` | in | 7 — first-day forms, orientation, new-hire setup |
 
 Composing it (core's `composeAnchors`, also re-exported from
-[@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)):
+[@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)):
 
 - Namespaces the clusters under the pack id — `payroll` lands as `hr:payroll`, each
   utterance as one row `hr:payroll:<utterance>`.
@@ -40,9 +40,9 @@ Composing it (core's `composeAnchors`, also re-exported from
 ## Example
 
 ```typescript
-import { createAsguard } from "@triptip-org/asguard";
-import { anchorPack as generic } from "@triptip-org/asguard-anchors-generic";
-import { anchorPack as hr } from "@triptip-org/asguard-anchors-hr";
+import { createAsguard } from "@asguardjs/asguard";
+import { anchorPack as generic } from "@asguardjs/asguard-anchors-generic";
+import { anchorPack as hr } from "@asguardjs/asguard-anchors-hr";
 
 const guard = await createAsguard({
   apiKey: process.env.GEMINI_API_KEY,
@@ -62,7 +62,7 @@ const guard = await createAsguard({
   pure data. Node ≥ 22.
 - **Consumed by:** the umbrella's `packs` option, or `composeAnchors` on the core path. A
   separate install — installing
-  [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
+  [@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
   pulls no packs.
 - **Version bumps:** seeding is incremental per pack — an unchanged boot embeds nothing; a
   bump re-embeds only its diff and sweeps that pack's retired rows.

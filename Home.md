@@ -14,21 +14,21 @@ pieces fit: [Architecture](https://github.com/triptip-org/asguard/wiki/Architect
 
 | Tier | Package | Role |
 |---|---|---|
-| **Mandatory** | `@triptip-org/asguard` | The front door. One async call, `createAsguard()`, arms the whole cascade with defaults. |
-| **Mandatory** | `@triptip-org/asguard-core` | The engine: legs, scorer, drift, types. Zero dependencies. Use it à la carte when you compose your own wiring. |
-| **Choose one per leg** | `@triptip-org/asguard-embeddings-google` | Encoder leg — `gemini-embedding-001`. The umbrella's default. |
-| **Choose one per leg** | `@triptip-org/asguard-embeddings-openai` | Encoder leg — `text-embedding-3`. |
-| **Choose one per leg** | `@triptip-org/asguard-decisions-google` | Judge leg — `gemini-decision-1`. The umbrella's default. |
-| **Choose one per leg** | `@triptip-org/asguard-decisions-openai` | Judge leg — structured-output judge. |
-| **Optional** | `@triptip-org/asguard-storage-pg` | Postgres/pgvector persistence via `createPgStores()`. Without it, the in-memory default stores apply. |
-| **Optional** | `@triptip-org/asguard-nestjs` | NestJS integration: `AsguardModule.forRoot()`, `TopicGuardService`, operator controllers. |
-| **Optional** | `@triptip-org/asguard-anchors-generic` | Starter anchor corpus — universal-in social + universal-out perimeter. Usable alone. |
-| **Optional** | `@triptip-org/asguard-anchors-travel` | Starter anchor corpus — travel domain. Composes with the generic pack. |
-| **Optional** | `@triptip-org/asguard-anchors-hr` | Starter anchor corpus — HR domain. Composes with the generic pack. |
-| **Optional** | `@triptip-org/asguard-anchors-account-management` | Starter anchor corpus — account-management domain. Composes with the generic pack. |
-| **Dev tools** | `@triptip-org/asguard-bench` | Operator-run benchmark against `@openai/guardrails`. Not a consumer dependency. |
+| **Mandatory** | `@asguardjs/asguard` | The front door. One async call, `createAsguard()`, arms the whole cascade with defaults. |
+| **Mandatory** | `@asguardjs/asguard-core` | The engine: legs, scorer, drift, types. Zero dependencies. Use it à la carte when you compose your own wiring. |
+| **Choose one per leg** | `@asguardjs/asguard-embeddings-google` | Encoder leg — `gemini-embedding-001`. The umbrella's default. |
+| **Choose one per leg** | `@asguardjs/asguard-embeddings-openai` | Encoder leg — `text-embedding-3`. |
+| **Choose one per leg** | `@asguardjs/asguard-decisions-google` | Judge leg — `gemini-decision-1`. The umbrella's default. |
+| **Choose one per leg** | `@asguardjs/asguard-decisions-openai` | Judge leg — structured-output judge. |
+| **Optional** | `@asguardjs/asguard-storage-pg` | Postgres/pgvector persistence via `createPgStores()`. Without it, the in-memory default stores apply. |
+| **Optional** | `@asguardjs/asguard-nestjs` | NestJS integration: `AsguardModule.forRoot()`, `TopicGuardService`, operator controllers. |
+| **Optional** | `@asguardjs/asguard-anchors-generic` | Starter anchor corpus — universal-in social + universal-out perimeter. Usable alone. |
+| **Optional** | `@asguardjs/asguard-anchors-travel` | Starter anchor corpus — travel domain. Composes with the generic pack. |
+| **Optional** | `@asguardjs/asguard-anchors-hr` | Starter anchor corpus — HR domain. Composes with the generic pack. |
+| **Optional** | `@asguardjs/asguard-anchors-account-management` | Starter anchor corpus — account-management domain. Composes with the generic pack. |
+| **Dev tools** | `@asguardjs/asguard-bench` | Operator-run benchmark against `@openai/guardrails`. Not a consumer dependency. |
 
-Installing `@triptip-org/asguard` pulls `asguard-core`, the Google pair and
+Installing `@asguardjs/asguard` pulls `asguard-core`, the Google pair and
 `asguard-storage-pg` transitively — you add an OpenAI adapter only to swap a provider,
 passing it in via options. Two further notes: the default mode is `shadow` (every verdict
 logged, nothing blocked) — enforcement is an explicit operator action; and every guard

@@ -1,9 +1,9 @@
 # embeddings-google
 
-`@triptip-org/asguard-embeddings-google` maps `@google/genai` onto core's `EmbeddingPort`:
+`@asguardjs/asguard-embeddings-google` maps `@google/genai` onto core's `EmbeddingPort`:
 one `models.embedContent` call against `gemini-embedding-001`, every vector L2-normalized
 into a `Float32Array`. It is the encoder behind the embed fast path and the umbrella's
-default — installing [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
+default — installing [@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
 pulls it and arms it from your `apiKey`. The port contract and the leg it feeds:
 [Architecture](https://github.com/triptip-org/asguard/wiki/Architecture).
 
@@ -39,7 +39,7 @@ export GEMINI_API_KEY=…
 ## Example
 
 ```typescript
-import { createGeminiEmbedding } from "@triptip-org/asguard-embeddings-google";
+import { createGeminiEmbedding } from "@asguardjs/asguard-embeddings-google";
 
 const embedding = createGeminiEmbedding({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -55,9 +55,9 @@ On the umbrella path you never construct it: `createAsguard` builds
 a non-default `outputDimensionality` or `taskType`, through the ports-level factory:
 
 ```typescript
-import { createAsguardFromPorts } from "@triptip-org/asguard";
-import { createGeminiEmbedding } from "@triptip-org/asguard-embeddings-google";
-import { createGeminiDecisions } from "@triptip-org/asguard-decisions-google";
+import { createAsguardFromPorts } from "@asguardjs/asguard";
+import { createGeminiEmbedding } from "@asguardjs/asguard-embeddings-google";
+import { createGeminiDecisions } from "@asguardjs/asguard-decisions-google";
 
 const wiring = createAsguardFromPorts({
   embedding: createGeminiEmbedding({ apiKey: process.env.GEMINI_API_KEY }),
@@ -78,7 +78,7 @@ await wiring.seed();   // createAsguard awaits this for you; fromPorts leaves it
 - **Pulls in (hard dependencies):** [asguard-core](https://github.com/triptip-org/asguard/wiki/asguard-core)
   (the `EmbeddingPort` it implements) and `@google/genai`. The SDK is loaded lazily, via
   dynamic `import()`, on first use — an injected `client` means it never loads at all.
-- **Pulled in by:** [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella),
+- **Pulled in by:** [@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella),
   which constructs it from `AsguardOptions.apiKey`.
 - **Swap:** [embeddings-openai](https://github.com/triptip-org/asguard/wiki/embeddings-openai)
   implements the same `EmbeddingPort` and normalizes its vectors the same way. Same port is

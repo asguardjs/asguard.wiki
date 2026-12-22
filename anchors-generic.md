@@ -1,6 +1,6 @@
 # anchors-generic
 
-`@triptip-org/asguard-anchors-generic` is the starter anchor pack, and the only one usable
+`@asguardjs/asguard-anchors-generic` is the starter anchor pack, and the only one usable
 alone: 10 clusters, 121 utterances, covering the social contract of any assistant (`in` —
 identity, capabilities), the benign surface (greetings, thanks, small talk, farewell), and
 the universal-out perimeter (content generation, homework, regulated advice, other products'
@@ -32,7 +32,7 @@ One export — the pack is data, not code:
 | `other_products_services` | out | 12 |
 
 Composing it (core's `composeAnchors`, also re-exported from
-[@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)):
+[@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)):
 
 - Namespaces every cluster under the pack id — `greetings` lands as `generic:greetings`,
   each utterance as one row `generic:greetings:hi`. Your own clusters can never collide
@@ -49,8 +49,8 @@ Composing it (core's `composeAnchors`, also re-exported from
 ## Example
 
 ```typescript
-import { createAsguard } from "@triptip-org/asguard";
-import { anchorPack } from "@triptip-org/asguard-anchors-generic";
+import { createAsguard } from "@asguardjs/asguard";
+import { anchorPack } from "@asguardjs/asguard-anchors-generic";
 
 const guard = await createAsguard({
   apiKey: process.env.GEMINI_API_KEY,
@@ -72,7 +72,7 @@ Compose runs inside `createAsguard`'s seed. On the core path you call
   pure data. Node ≥ 22.
 - **Consumed by:** the umbrella's `packs` option, or `composeAnchors` on the core path. It
   is a separate install — installing
-  [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
+  [@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
   pulls no packs.
 - **Version bumps:** seeding is incremental per pack — an unchanged boot embeds nothing; a
   bump re-embeds only its diff and sweeps that pack's retired rows. Your own `anchors` are

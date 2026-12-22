@@ -1,6 +1,6 @@
 # asguard-umbrella
 
-`@triptip-org/asguard` is the front door. One async call, `createAsguard()`, arms the whole
+`@asguardjs/asguard` is the front door. One async call, `createAsguard()`, arms the whole
 cascade: the embedding and judge adapters wired in, your anchors embedded once, in-memory
 stores behind the guard, calibration-pending defaults everywhere you have not overridden
 them. Defaults are batteries-included and every one of them is swappable — the stores, the
@@ -50,7 +50,7 @@ directly: `Verdict`, `GuardMode`, `DriftRow`, `StoresBundle`, `PgDeps`, `Asguard
 The minimal arm, with optional Postgres:
 
 ```typescript
-import { createAsguard } from "@triptip-org/asguard";
+import { createAsguard } from "@asguardjs/asguard";
 
 const guard = await createAsguard({
   apiKey: process.env.GEMINI_API_KEY ?? "",
@@ -81,7 +81,7 @@ wiring's `seed`/`errors`/`embedding`, the pg config for ledger reads. `createAsg
 returns them instead of discarding them:
 
 ```typescript
-import { createAsguardWiring } from "@triptip-org/asguard";
+import { createAsguardWiring } from "@asguardjs/asguard";
 
 const { guard, wiring, stores, pgDeps } = await createAsguardWiring({ /* the same options */ });
 // wiring.modeStore.set("my-agent", "enforce") — a per-agent flip, no redeploy
@@ -93,9 +93,9 @@ await stores.close();   // on shutdown; in-memory resolves immediately
 which takes the two provider ports directly and the same options otherwise:
 
 ```typescript
-import { createAsguardFromPorts } from "@triptip-org/asguard";
-import { createOpenAIEmbedding } from "@triptip-org/asguard-embeddings-openai";
-import { createOpenAIDecisions } from "@triptip-org/asguard-decisions-openai";
+import { createAsguardFromPorts } from "@asguardjs/asguard";
+import { createOpenAIEmbedding } from "@asguardjs/asguard-embeddings-openai";
+import { createOpenAIDecisions } from "@asguardjs/asguard-decisions-openai";
 
 const wiring = createAsguardFromPorts({
   embedding: createOpenAIEmbedding({ apiKey: process.env.OPENAI_API_KEY }),
@@ -116,9 +116,9 @@ Any `EmbeddingPort`/`DecisionPort` works here, not just the packaged adapters.
 
 ## Wiring
 
-- **Pulls in (hard dependencies, installed transitively):** `@triptip-org/asguard-core`,
-  `@triptip-org/asguard-embeddings-google`,
-  `@triptip-org/asguard-decisions-google`, `@triptip-org/asguard-storage-pg`. The pg stack
+- **Pulls in (hard dependencies, installed transitively):** `@asguardjs/asguard-core`,
+  `@asguardjs/asguard-embeddings-google`,
+  `@asguardjs/asguard-decisions-google`, `@asguardjs/asguard-storage-pg`. The pg stack
   is loaded only when `pg` is set; the anchor packs
   ([anchors-generic](https://github.com/triptip-org/asguard/wiki/anchors-generic) and
   siblings) are separate installs you pass via `packs`.

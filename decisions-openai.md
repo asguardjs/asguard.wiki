@@ -1,6 +1,6 @@
 # decisions-openai
 
-`@triptip-org/asguard-decisions-openai` maps the `openai` SDK onto core's `DecisionPort`:
+`@asguardjs/asguard-decisions-openai` maps the `openai` SDK onto core's `DecisionPort`:
 one `chat.completions.create` call per `ask` at strict structured output — a `json_schema`
 response format named `asguard_answers` that pins the reply to
 `{"answers":[{"confidence": …}, …]}` in question order. Default model `gpt-4.1-mini`. It is
@@ -52,7 +52,7 @@ export OPENAI_API_KEY=…
 ## Example
 
 ```typescript
-import { createOpenAIDecisions } from "@triptip-org/asguard-decisions-openai";
+import { createOpenAIDecisions } from "@asguardjs/asguard-decisions-openai";
 
 const decisions = createOpenAIDecisions({ apiKey: process.env.OPENAI_API_KEY });
 
@@ -71,9 +71,9 @@ const answers = await decisions.ask(
 to `createAsguardFromPorts` and the same options otherwise:
 
 ```typescript
-import { createAsguardFromPorts } from "@triptip-org/asguard";
-import { createOpenAIEmbedding } from "@triptip-org/asguard-embeddings-openai";
-import { createOpenAIDecisions } from "@triptip-org/asguard-decisions-openai";
+import { createAsguardFromPorts } from "@asguardjs/asguard";
+import { createOpenAIEmbedding } from "@asguardjs/asguard-embeddings-openai";
+import { createOpenAIDecisions } from "@asguardjs/asguard-decisions-openai";
 
 const wiring = createAsguardFromPorts({
   embedding: createOpenAIEmbedding({ apiKey: process.env.OPENAI_API_KEY }),
@@ -94,7 +94,7 @@ await wiring.seed();   // createAsguard awaits this for you; fromPorts leaves it
 - **Pulls in (hard dependencies):** [asguard-core](https://github.com/triptip-org/asguard/wiki/asguard-core)
   (the `DecisionPort` it implements) and `openai`. The SDK is loaded lazily, via dynamic
   `import()`, on first use — an injected `client` means it never loads at all.
-- **Pulled in by:** nothing — you install it. [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
+- **Pulled in by:** nothing — you install it. [@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
   hard-deps the Google pair, so choosing OpenAI is an explicit install plus a port hand-off.
 - **Swap:** [decisions-google](https://github.com/triptip-org/asguard/wiki/decisions-google)
   — both implement the same `DecisionPort`, so the leg, the bands, and the fail-open

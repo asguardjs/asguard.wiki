@@ -1,6 +1,6 @@
 # embeddings-openai
 
-`@triptip-org/asguard-embeddings-openai` maps the `openai` SDK onto core's `EmbeddingPort`:
+`@asguardjs/asguard-embeddings-openai` maps the `openai` SDK onto core's `EmbeddingPort`:
 one `embeddings.create` call against `text-embedding-3-small` at 1536 dimensions by default,
 every vector L2-normalized into a `Float32Array`. It is the encoder swap for deployments
 standardizing on OpenAI — the umbrella constructs the Google pair, so this adapter arrives
@@ -46,7 +46,7 @@ export OPENAI_API_KEY=…
 ## Example
 
 ```typescript
-import { createOpenAIEmbedding } from "@triptip-org/asguard-embeddings-openai";
+import { createOpenAIEmbedding } from "@asguardjs/asguard-embeddings-openai";
 
 const embedding = createOpenAIEmbedding({ apiKey: process.env.OPENAI_API_KEY });
 
@@ -61,9 +61,9 @@ const { vector, modelVersion } = await embedding.embed("best time to visit Greec
 to `createAsguardFromPorts` and the same options otherwise:
 
 ```typescript
-import { createAsguardFromPorts } from "@triptip-org/asguard";
-import { createOpenAIEmbedding } from "@triptip-org/asguard-embeddings-openai";
-import { createOpenAIDecisions } from "@triptip-org/asguard-decisions-openai";
+import { createAsguardFromPorts } from "@asguardjs/asguard";
+import { createOpenAIEmbedding } from "@asguardjs/asguard-embeddings-openai";
+import { createOpenAIDecisions } from "@asguardjs/asguard-decisions-openai";
 
 const wiring = createAsguardFromPorts({
   embedding: createOpenAIEmbedding({ apiKey: process.env.OPENAI_API_KEY }),
@@ -84,7 +84,7 @@ await wiring.seed();   // createAsguard awaits this for you; fromPorts leaves it
 - **Pulls in (hard dependencies):** [asguard-core](https://github.com/triptip-org/asguard/wiki/asguard-core)
   (the `EmbeddingPort` it implements) and `openai`. The SDK is loaded lazily, via dynamic
   `import()`, on first use — an injected `client` means it never loads at all.
-- **Pulled in by:** nothing — you install it. [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
+- **Pulled in by:** nothing — you install it. [@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
   hard-deps the Google pair, so choosing OpenAI is an explicit install plus a port hand-off.
 - **Swap:** [embeddings-google](https://github.com/triptip-org/asguard/wiki/embeddings-google)
   — both implement the same `EmbeddingPort` and both L2-normalize. Normalization makes the

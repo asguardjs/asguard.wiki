@@ -272,7 +272,7 @@ probably doesn't — that divergence is invisible until the first raw query arri
 - Packages resolve from GitHub Packages in CI (`npm ci` enforces lockfile sync — commit
   the regenerated lockfile with the dependency change; `npm install` with a
   `read:packages` token is what regenerates it). Locally, symlinking
-  `node_modules/@triptip-org/asguard*` to a built checkout works and keeps jest/tsc on
+  `node_modules/@asguardjs/asguard*` to a built checkout works and keeps jest/tsc on
   the real code.
 - jest does **not** fail a run on unhandled rejections in this setup — a timeout-path
   test must register its own `process.on('unhandledRejection')` handler and assert it

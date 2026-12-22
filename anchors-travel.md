@@ -1,6 +1,6 @@
 # anchors-travel
 
-`@triptip-org/asguard-anchors-travel` is the deep travel-domain pack: 7 in-scope clusters,
+`@asguardjs/asguard-anchors-travel` is the deep travel-domain pack: 7 in-scope clusters,
 84 utterances, covering what a travel-planning assistant actually gets asked — flight
 search, booking, changes and cancellations, hotels, day planning, landmarks, and the
 product's own billing and account questions. It is deliberately in-only: it feeds the embed
@@ -31,7 +31,7 @@ One export — the pack is data, not code:
 | `billing_account_status` | in | 12 — the product's own charges, refunds, booking history |
 
 Composing it (core's `composeAnchors`, also re-exported from
-[@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)):
+[@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)):
 
 - Namespaces the clusters under the pack id — `hotels` lands as `travel:hotels`, each
   utterance as one row `travel:hotels:<utterance>`.
@@ -43,9 +43,9 @@ Composing it (core's `composeAnchors`, also re-exported from
 ## Example
 
 ```typescript
-import { createAsguard } from "@triptip-org/asguard";
-import { anchorPack as generic } from "@triptip-org/asguard-anchors-generic";
-import { anchorPack as travel } from "@triptip-org/asguard-anchors-travel";
+import { createAsguard } from "@asguardjs/asguard";
+import { anchorPack as generic } from "@asguardjs/asguard-anchors-generic";
+import { anchorPack as travel } from "@asguardjs/asguard-anchors-travel";
 
 const guard = await createAsguard({
   apiKey: process.env.GEMINI_API_KEY,
@@ -64,7 +64,7 @@ const guard = await createAsguard({
   pure data. Node ≥ 22.
 - **Consumed by:** the umbrella's `packs` option, or `composeAnchors` on the core path. A
   separate install — installing
-  [@triptip-org/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
+  [@asguardjs/asguard](https://github.com/triptip-org/asguard/wiki/asguard-umbrella)
   pulls no packs.
 - **Version bumps:** seeding is incremental per pack — an unchanged boot embeds nothing; a
   bump re-embeds only its diff and sweeps that pack's retired rows. Your own `anchors` are
